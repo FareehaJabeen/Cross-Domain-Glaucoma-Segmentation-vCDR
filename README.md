@@ -17,7 +17,7 @@ The method is a two-stage pipeline. Stage I segments the optic disc (OD) on the 
 | `train.py` | Training on ORIGA-Light |
 | `finetune.py` | Limited fine-tuning on REFUGE or DRISHTI-GS1 (all layers updated, up to 30 epochs) |
 | `vcdr.py` | Fully automatic two-stage inference and vCDR (predicted disc → same crop for cup and disc) |
-| `evaluate.py` | Test-set DSC and ASD per image|
+| `evaluate.py` | Test-set DSC and ASD per image (Table 3; OC on GT-disc crops) |
 | `stats.py` | Wilcoxon tests (Holm–Bonferroni) and screening metrics (AUC, sensitivity, specificity, bootstrap 95% CI) |
 
 ## Setup
@@ -32,7 +32,7 @@ Tested with Python 3.10+ and TensorFlow 2.15+. A GPU is recommended for training
 
 The datasets are public and must be downloaded from their original sources:
 
-- **ORIGA-Light**: 650 images. Source domain. Fixed split (seed 42): 497 train, 88 validation, 65 test.
+- **ORIGA-Light**: 650 images, source domain. Fixed split (seed 42): 497 train, 88 validation, 65 test.
 - **DRISHTI-GS1**: official split, 50 development (fine-tuning: 42 train / 8 validation) and 51 test images.
 - **REFUGE**: official split, 800 development (fine-tuning: 680 train / 120 validation) and 400 test images.
 
@@ -71,14 +71,13 @@ python finetune.py --model models/disc_main.h5 --image-dir data/refuge/images \
 python evaluate.py --model models/disc_main.h5 --image-dir data/refuge/images \
     --mask-dir data/refuge/disc_masks --test-csv refuge_test.csv \
     --out results/refuge_disc_seg.csv
+#    Cup: same command with models/cup_main.h5 and cup crops made from the test images
 
 # 6. Statistics
 python stats.py --results results
 ```
 
 Result files from `vcdr.py` must be named `<dataset>_<zs|ft>_<variant>.csv` (for example `refuge_zs_main.csv`, `drishti_zs_drb.csv`) for `stats.py` to find them.
-
-
 
 ## Notes on the pipeline
 
