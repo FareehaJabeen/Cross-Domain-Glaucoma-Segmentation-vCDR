@@ -7,10 +7,10 @@ same U-Net style decoder. They differ only in:
   - IR-Skip:                 a 1x1 projection of the input image joined at the last decoder stage
   - decoder dropout:         the baseline has none, all other variants use the same dropout
 
-Model names used in the paper (Table 6):
+Model names used in the ablation study:
   build_model("baseline")          -> Baseline
   build_model("aspp")              -> + ASPP
-  build_model("drb")               -> + DRB            (new row in the revision)
+  build_model("drb")               -> + DRB
   build_model("aspp_irskip")       -> + ASPP + IR-Skip
   build_model("drb_irskip")        -> Proposed (DRB + IR-Skip)
 """
