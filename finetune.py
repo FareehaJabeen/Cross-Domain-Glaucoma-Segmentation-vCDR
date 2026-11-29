@@ -1,11 +1,16 @@
 """
 Limited fine-tuning on a target dataset (REFUGE or DRISHTI-GS1).
 
-Starts from the ORIGA-trained model. ALL layers are updated (nothing frozen).
-"Limited" means few epochs: up to 30, lr 1e-5, batch 4, same loss as train.py.
-LR is reduced after 3 epochs and training stops after 7 epochs without improvement.
-Only the target development (train) split is used;
-the official test split is never seen.
+Fine-tunes the ORIGA-trained model on a target dataset (REFUGE or DRISHTI-GS1).
+All layers are trainable during fine-tuning.
+
+Training runs for up to 30 epochs with a learning rate of 1e-5
+and a batch size of 4. The loss function is the same as in train.py.
+The learning rate is reduced when validation performance stops improving,
+and training stops if there is no improvement for 7 epochs.
+
+The target training and validation splits are used for fine-tuning.
+The official test split is kept separate.
 
 Example:
   python finetune.py --model models/disc_main.h5 --image-dir refuge/images \
