@@ -11,12 +11,13 @@ The method is a two-stage pipeline. Stage I segments the optic disc (OD) on the 
 | File | What it does |
 |---|---|
 | `src/models.py` | All architectures in the paper: baseline, + DRB, + ASPP, + ASPP + IR-Skip, proposed (DRB + IR-Skip) |
-| `src/losses.py` | Hybrid loss: Dice + 0.5 × Focal (γ = 2, α = 0.25), and metrics |
+| `src/losses.py` | Hybrid loss: Dice + 0.5 × Focal (γ = 2, α = 0.25), and metrics (DSC, IoU, ASD) |
 | `src/data.py` | Image and mask loading (256 × 256, masks binarised at 127) |
 | `make_cup_crops.py` | Stage II training crops: GT disc box + 15 px padding at 512 × 512 |
 | `train.py` | Training on ORIGA-Light |
 | `finetune.py` | Limited fine-tuning on REFUGE or DRISHTI-GS1 (all layers updated, up to 30 epochs) |
 | `vcdr.py` | Fully automatic two-stage inference and vCDR (predicted disc → same crop for cup and disc) |
+| `evaluate.py` | Test-set DSC and ASD per image|
 | `stats.py` | Wilcoxon tests (Holm–Bonferroni) and screening metrics (AUC, sensitivity, specificity, bootstrap 95% CI) |
 
 ## Setup
@@ -66,11 +67,18 @@ python finetune.py --model models/disc_main.h5 --image-dir data/refuge/images \
     --mask-dir data/refuge/disc_masks --train-csv refuge_ft_train.csv \
     --val-csv refuge_ft_val.csv --out models/disc_refuge_ft.keras
 
-# 5. Statistics
+# 5. Segmentation metrics (DSC, ASD) on a test set
+python evaluate.py --model models/disc_main.h5 --image-dir data/refuge/images \
+    --mask-dir data/refuge/disc_masks --test-csv refuge_test.csv \
+    --out results/refuge_disc_seg.csv
+
+# 6. Statistics
 python stats.py --results results
 ```
 
 Result files from `vcdr.py` must be named `<dataset>_<zs|ft>_<variant>.csv` (for example `refuge_zs_main.csv`, `drishti_zs_drb.csv`) for `stats.py` to find them.
+
+
 
 ## Notes on the pipeline
 
