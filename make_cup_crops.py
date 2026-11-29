@@ -1,12 +1,12 @@
 """
 Make Stage II (optic cup) training crops.
 
-During TRAINING, the cup ROI is taken from the ground-truth optic disc mask
-(so disc errors do not affect cup training). At TEST time the ROI comes from
-the predicted disc (see vcdr.py).
+The cup ROI is obtained from the ground-truth disc mask during training.
+At test time, the predicted disc is used to determine the ROI (see vcdr.py).
 
-For each image (512 x 512): bounding box of the GT disc + 15 px padding,
-crop the image and the cup mask with the same box, save both.
+Images are resized to 512 x 512 before cropping. The disc bounding box
+is extended by 15 pixels, and the same region is cropped from the image
+and cup mask.
 
 Example:
   python make_cup_crops.py --image-dir full-fundus --disc-dir optic-disc \
