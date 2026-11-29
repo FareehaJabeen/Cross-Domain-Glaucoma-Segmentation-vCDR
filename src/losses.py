@@ -2,13 +2,14 @@
 Loss and metrics.
 
 Hybrid loss used in the paper:  L = L_Dice + lambda * L_Focal,  lambda = 0.5
-lambda was selected using the Dice score on the ORIGA-Light validation set, then fixed and was not tuned on the external datasets.
+lambda was selected on the ORIGA-Light validation set (Dice score).
 Focal loss: gamma = 2, alpha = 0.25.
 """
 import tensorflow as tf
 import numpy as np
 from scipy.ndimage import binary_erosion
 from scipy.spatial import cKDTree
+
 
 def dice_coefficient(y_true, y_pred, smooth=1e-7):
     """Soft Dice (used inside the loss and as the early-stopping metric)."""
@@ -44,8 +45,6 @@ def iou_metric(y_true, y_pred, smooth=1.0):
     inter = tf.reduce_sum(y_true * y_pred, axis=(1, 2, 3))
     union = tf.reduce_sum(y_true, axis=(1, 2, 3)) + tf.reduce_sum(y_pred, axis=(1, 2, 3)) - inter
     return tf.reduce_mean((inter + smooth) / (union + smooth))
-
-
 
 
 def boundary(mask):
