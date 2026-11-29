@@ -68,7 +68,7 @@ pd.set_option("display.width", 250); pd.set_option("display.max_columns", 50)
 FAMILIES = {
     "Architecture": {"baseline": "Baseline", "aspp": "+ ASPP",
                      "drb": "+ DRB", "aspp_irskip": "+ ASPP + IR-Skip"},
-    "Loss":         {"loss_dice": "Dice only", "loss_equal": "Dice + Focal (1:1)"},
+    "Loss":         {"loss_dice": "DSC", "loss_equal": "DSC + Focal (1:1)"},
 }
 DATASETS_TEST = ["refuge", "drishti"]          # external datasets (as in paper)
 
