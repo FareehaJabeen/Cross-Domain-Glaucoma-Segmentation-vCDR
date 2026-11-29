@@ -1,17 +1,17 @@
 # =====================================================================
-#  vCDR STATISTICS — run after vcdr_sheets.py (uses its per-image CSVs)
+# vCDR statistical analysis
 #
-#  Part 1: Wilcoxon signed-rank tests, proposed vs each ablation
-#          (paired, two-sided, per-image absolute vCDR error),
-#          Holm–Bonferroni corrected, with effect size (rank-biserial r)
-#          -> Table 6 footnotes, Reviewer 2.2
-#  Part 2: Screening at vCDR >= 0.65
-#          ROC-AUC, sensitivity, specificity, each with bootstrap 95% CI
-#          -> Reviewer 1.1 and 1.2
+# Part 1: Paired Wilcoxon signed-rank tests comparing the proposed model
+# with each ablation, using per-image absolute vCDR errors. P-values are
+# adjusted using the Holm–Bonferroni method.
 #
-#  Expects CSVs named <dataset>_<zs|ft>_<variant>.csv (from vcdr.py) in --results
-#  Output (in --results): stats_wilcoxon.csv, stats_screening.csv
-#  Example: python stats.py --results results
+# Part 2: Screening performance at a vCDR threshold of 0.65.
+# Reports ROC-AUC, sensitivity and specificity with bootstrap 95% CIs.
+#
+# Input: Per-image CSV files in --results
+# Output: stats_wilcoxon.csv and stats_screening.csv
+#
+# Run: python stats.py --results results
 # =====================================================================
 import argparse
 import os
