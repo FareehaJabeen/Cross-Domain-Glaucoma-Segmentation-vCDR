@@ -2,7 +2,7 @@
 Loss and metrics.
 
 Hybrid loss used in the paper:  L = L_Dice + lambda * L_Focal,  lambda = 0.5
-lambda was fixed before training and was not tuned on the external datasets.
+lambda was selected using the Dice score on the ORIGA-Light validation set, then fixed and was not tuned on the external datasets.
 Focal loss: gamma = 2, alpha = 0.25.
 """
 import tensorflow as tf
