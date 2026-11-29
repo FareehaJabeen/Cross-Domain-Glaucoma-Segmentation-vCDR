@@ -2,7 +2,7 @@
 # vCDR statistical analysis
 #
 # Part 1: Paired Wilcoxon signed-rank tests comparing the proposed model
-# with each ablation, using per-image absolute vCDR errors. P-values are
+# with each ablation using per-image absolute vCDR errors. P-values are
 # adjusted using the Holm–Bonferroni method.
 #
 # Part 2: Screening performance at a vCDR threshold of 0.65.
@@ -85,7 +85,14 @@ for fam, variants in FAMILIES.items():
             common = main.index.intersection(other.index)
             a = other.loc[common, "abs_error"].values          # ablation error
             b = main.loc[common, "abs_error"].values           # proposed error
-            stat, p = wilcoxon(a, b, alternative="two-sided")
+            if len(common) == 0:
+                print(f"⚠ No matching images for {ds}_{v}")
+                continue
+            
+            if np.allclose(a, b):
+                stat, p = 0.0, 1.0
+            else:
+                stat, p = wilcoxon(a, b, alternative="two-sided")
             fam_rows.append({
                 "family": fam, "dataset": ds.upper(), "comparison": f"Proposed vs {label}",
                 "n": len(common),
@@ -149,6 +156,9 @@ for run, label in SETTINGS:
         if 0 < y[idx].sum() < n:                           # need both classes
             boot.append(screen(y[idx], s[idx])[:3])
     boot = np.array(boot, dtype=float)
+    if len(boot) == 0:
+        print(f"⚠ No valid bootstrap samples for {label}")
+        continue
     lo, hi = np.nanpercentile(boot, 2.5, axis=0), np.nanpercentile(boot, 97.5, axis=0)
 
     rows.append({
